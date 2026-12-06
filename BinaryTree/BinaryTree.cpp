@@ -43,14 +43,14 @@ class BinaryTree {
             return root;
         }
 
-        void destroy(TreeNode* node) { // For destructor, to traverse among the children
-            if (node == nullptr) return;
+        // void destroy(TreeNode* node) { // For destructor, to traverse among the children
+        //     if (node == nullptr) return;
 
-            destroy(node->left);
-            destroy(node->right);
+        //     destroy(node->left);
+        //     destroy(node->right);
 
-            delete node;
-        }
+        //     delete node;
+        // }
 
         void inorder(TreeNode* node) { // For printing, if we print with BFS, different trees will have the same output.
             if (node == nullptr) return;
@@ -119,8 +119,25 @@ class BinaryTree {
         }
 
     
-    ~BinaryTree() {
-        destroy(root);
+    ~BinaryTree() { // Using BFS to delete
+        if (root == nullptr) return;
+
+        std::queue<TreeNode*> q; q.push(root);
+        while (!q.empty()) {
+            int level = q.size();
+
+            for (int i=0; i<level; i++) {
+                TreeNode* node = q.front();
+                
+
+                if (node->left) q.push(node->left);
+                if (node->right) q.push(node->right);
+
+                delete node; // Delete the current node
+                q.pop();
+            }
+        }
+        return;
     }
 };
 
